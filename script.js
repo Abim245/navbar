@@ -1,22 +1,24 @@
 const navEl = document.querySelector(".nav");
-const navList = document.querySelector(".nav ul"); // select the ul inside nav
+const navList = document.querySelector(".nav ul");
+const sideEl = document.querySelector(".sidebar")
+const sidelist = document.querySelector(".side")
 
-function update() {
+function nav() {
   if (window.innerWidth <= 600) {
-    // Add hamburger if it doesn't exist
+   
     if (!navEl.querySelector(".hamburger")) {
       const hamburger = document.createElement("div");
       hamburger.classList.add("hamburger");
-      hamburger.innerHTML = "&#9776;"; // ☰ icon
+      hamburger.innerHTML = "&#9776;"; 
       navEl.prepend(hamburger);
 
-      // Click event to toggle menu
+     
       hamburger.addEventListener("click", () => {
         navList.classList.toggle("show");
       });
     }
   } else {
-    // Remove hamburger if exists
+    
     const hamburger = navEl.querySelector(".hamburger");
     if (hamburger) {
       hamburger.remove();
@@ -25,8 +27,33 @@ function update() {
   }
 }
 
-// Run on page load
-update();
 
-// Run on window resize
-window.addEventListener("resize", update);
+nav();
+
+
+window.addEventListener("resize", nav);
+
+function sidebar(){
+   if (window.innerWidth <= 600) {
+   
+    if (!sideEl.querySelector(".toggle")) {
+      const toggle = document.createElement("div");
+      toggle.classList.add("toggle");
+      toggle.innerHTML = "<div> </div>"; 
+      sideEl.prepend(toggle);
+
+     
+      toggle.addEventListener("click", () => {
+        sidelist.classList.toggle("show");
+      });
+    }
+  } else {
+    
+    const toggle = sideEl.querySelector(".toggle");
+    if (toggle) {
+      toggle.remove();
+      sidelist.classList.remove("show");
+    }
+  }
+}
+window.addEventListener("resize",sidebar)
